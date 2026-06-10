@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShoeVerse | Ayakkabı Alışveriş Sitesi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #212529;
+            --card-bg: #ffffff;
+            --border-color: #dee2e6;
+        }
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #f8f9fa;
+            --card-bg: #1e1e1e;
+            --border-color: #333333;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+        .shoe-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .shoe-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-shoe-prints me-2"></i>ShoeVerse</a>
+            <button class="btn btn-outline-light btn-sm" id="themeToggleBtn">
+                <i class="fas fa-moon"></i> Gece Modu
+            </button>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <header class="text-center mb-5">
+            <h1 class="display-4 fw-bold">Ayakkabı Alışveriş Sayfası </h1>
+            <p class="lead">Koleksiyonunuzdaki ayakkabıları listeleyin, markaya göre filtreleyin ve yenilerini ekleyin.</p>
+        </header>
+
+        <section class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent"><i class="fas fa-search text-muted"></i></span>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Model veya marka ara...">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <select id="filterSelect" class="form-select">
+                    <option value="all">Tüm Markalar</option>
+                    <option value="Nike">Nike</option>
+                    <option value="Adidas">Adidas</option>
+                    <option value="Puma">Puma</option>
+                    <option value="New Balance">New Balance</option>
+                </select>
+            </div>
+        </section>
+
+        <div class="row g-4">
+            <section class="col-lg-8">
+                <div class="row row-cols-1 row-cols-md-2 g-4" id="shoeContainer">
+                    </div>
+            </section>
+
+            <aside class="col-lg-4">
+                <div class="card p-4 shoe-card">
+                    <h3 class="h5 mb-3 fw-bold"><i class="fas fa-plus-circle me-2"></i>Yeni Model Ekle</h3>
+                    <form id="shoeForm" novalidate>
+                        <div class="mb-3">
+                            <label for="shoeModel" class="form-label">Model Adı</label>
+                            <input type="text" class="form-control" id="shoeModel" placeholder="Örn: Air Max 90" required>
+                            <div class="invalid-feedback">Lütfen model adını yazın.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="shoeBrand" class="form-label">Marka</label>
+                            <select class="form-select" id="shoeBrand" required>
+                                <option value="">Seçin...</option>
+                                <option value="Nike">Nike</option>
+                                <option value="Adidas">Adidas</option>
+                                <option value="Puma">Puma</option>
+                                <option value="New Balance">New Balance</option>
+                            </select>
+                            <div class="invalid-feedback">Lütfen bir marka seçin.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="shoeSize" class="form-label">Numara (Size)</label>
+                            <input type="number" class="form-control" id="shoeSize" min="35" max="50" placeholder="Örn: 42" required>
+                            <div class="invalid-feedback">Lütfen 35-50 arası bir numara girin.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="shoeNotes" class="form-label">Açıklama / Durum</label>
+                            <textarea class="form-control" id="shoeNotes" rows="3" placeholder="Renk, kondisyon veya satın alma detayları..." required></textarea>
+                            <div class="invalid-feedback">Lütfen kısa bir açıklama ekleyin.</div>
+                        </div>
+                        <button type="submit" class="btn btn-dark w-100">Koleksiyona Ekle</button>
+                    </form>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-light text-center py-4 mt-5">
+        <p class="mb-0">&copy; 2026 ShoeVerse - İleri Web Tasarımı Final Projesi</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
